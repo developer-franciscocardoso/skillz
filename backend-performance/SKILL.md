@@ -263,3 +263,13 @@ Separate demonstrated gains from expectations. State tests actually run,
 remaining constraints, and any deployment or rollback considerations introduced
 by the change. Retain useful benchmark commands or fixtures in the project when
 they make future regressions reproducible; avoid unrelated benchmark scaffolds.
+
+## Scope and release evidence
+
+Use this for end-to-end decisions across components. When tracing identifies
+a single dominant subsystem, narrow the experiment to that subsystem.
+
+Replay a held-out request mix after integrating the winning revision.
+Compare response semantics, errors, resource limits, and tail latency with
+the baseline. Record the workload seed, release flags, exact run command,
+and the result that would cause a rollback.

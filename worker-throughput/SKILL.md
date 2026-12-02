@@ -30,3 +30,15 @@ with smaller and larger batches around the finalists. Include combinations
 outside the initial neighborhood if the best batch changes with concurrency.
 Confirm the winner on a fresh burst followed by sustained arrivals. Reject a
 setting if pending job age keeps growing during the sustained phase.
+
+## Scope and release evidence
+
+Use this for asynchronous backlogs and throughput tuning. First verify that
+producer arrival rate and worker completion rate use the same job units.
+
+Repeat the finalist on a fresh queue with disposable side-effect targets.
+Verify workers retain tenant boundaries and payloads stay out of logs. Count
+accepted, completed, pending, expired, and dead-lettered jobs after recovery;
+reconcile unique IDs to detect silently lost work. Record broker settings,
+arrival trace, worker configuration, and replay command. Keep the baseline
+if faster draining depends on losing work or violating a tenant's delay cap.

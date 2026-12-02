@@ -27,3 +27,15 @@ Also record time to first byte to expose proxy or codec buffering. Repeat with
 a slow reader and cancellation. Compare peak buffered bytes and verify that
 the producer stops after cancellation. Choose by the consumer's actual need
 for early records or complete results.
+
+## Scope and release evidence
+
+Use this when encoding, decoding, buffering, or transfer dominates. Measure
+a representative response before introducing a second wire format.
+
+Replay a sanitized fixture corpus through the shipped producer and oldest
+supported consumer. Include malformed, truncated, and over-limit inputs.
+Verify bounded rejection and that field selection still excludes restricted
+data. Record codec versions, framing, compression settings, corpus digest,
+and replay command. Keep the existing format if migration costs exceed the
+measured gain under the stated delivery budget.

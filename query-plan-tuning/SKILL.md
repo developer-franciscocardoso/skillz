@@ -24,3 +24,14 @@ same isolation level and pool limit as the baseline. Include overlapping hot
 keys. Compare tail latency, lock wait time, timeouts, deadlocks, and completed
 writes. Separate execution time from time waiting for a connection or lock.
 Reject an isolated query win that breaches the workload's write budget.
+
+## Scope and release evidence
+
+Use this when statement execution, scans, or contention dominate. If the
+request mostly waits for a connection, investigate pool pressure first.
+
+Run the final query through its application binding path with sanitized
+parameters. Verify tenant scope and results against the original under a
+consistent snapshot. Save engine version, schema and statistics state, plan,
+and replay command. Prefer the existing plan when the proposed index raises
+write latency beyond budget or provides no repeatable workload benefit.

@@ -42,3 +42,15 @@ such as a lost ordering guarantee or a missing rollback. Run the reduced suite
 with all proposed deletions applied together so two candidates cannot silently
 serve as each other's replacement. Retain the smallest set that still exposes
 every checked regression. Preserve uncertain cases and report the uncertainty.
+
+## Scope and release evidence
+
+Use this to review test cost or redundancy. When feedback is slow despite a
+fast suite, check runner queues and pipeline dependencies first.
+
+Before removing a test, inspect how CI selects it by name, marker, platform,
+and permissions. Preserve a restricted-role or denial-path test when the
+proposed replacement only exercises success. Replay from a fresh checkout
+with the original and reduced test selections. Record test IDs, runner flags,
+seed, and the fault diff. Keep the case when savings are negligible and its
+removal makes future failures harder to diagnose.

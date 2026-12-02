@@ -25,3 +25,14 @@ of the application. Pair cold with cold and warm with warm. Inspect paired
 time differences alongside queue delay and runner minutes. Decide the smallest
 worthwhile gain before sampling. If plausible timing variation spans both a
 worthwhile gain and a regression, report the comparison as inconclusive.
+
+## Scope and release evidence
+
+Use this when developers wait for a required CI result. If one test suite
+dominates, measure collection, setup, and execution before changing the DAG.
+
+Check the changed workflow on the event types it actually serves. Verify
+required jobs run on protected paths and that untrusted builds cannot write
+trusted caches or access release credentials. Record the workflow revision,
+runner class, cache state, job timings, and specimen failure. Keep the
+original schedule if faster feedback depends on skipping a required gate.
