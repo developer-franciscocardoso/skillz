@@ -19,3 +19,11 @@ a signature or cache key depends on them. Enforce decoded-size limits.
 
 Select by end-to-end results within the compatibility contract. Report where
 CPU or memory moved and the payload size at which the preferred option changes.
+
+## Measure streaming at the consumer
+
+Time the first usable decoded record and the last record at the consumer.
+Also record time to first byte to expose proxy or codec buffering. Repeat with
+a slow reader and cancellation. Compare peak buffered bytes and verify that
+the producer stops after cancellation. Choose by the consumer's actual need
+for early records or complete results.

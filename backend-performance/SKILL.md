@@ -22,6 +22,13 @@ When latency, memory, size, and maintenance conflict, report the tradeoff and
 follow the user's priorities. Never claim all dimensions can be minimized at
 once or that a theoretical minimum has been proved.
 
+## Choose the experiment depth
+
+For a small change, name one bottleneck, one observable contract, and one
+representative end-to-end measurement. Read the technique section matching
+that bottleneck. Use competing implementations when a design choice could
+materially change the outcome. Keep the baseline eligible to win throughout.
+
 ## Establish the performance contract
 
 - Inspect the actual request path, data model, dependencies, and conventions.

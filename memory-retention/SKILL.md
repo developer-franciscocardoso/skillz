@@ -17,3 +17,12 @@ slow consumers as well as successful completion. Compare cleanup, eviction,
 or backpressure according to ownership. Verify memory stabilizes over repeated
 cycles and that retained state still meets freshness and isolation rules.
 Report peak memory, steady-state growth per cycle, and throughput together.
+
+## Distinguish slow leaks from cache warmup
+
+Bound the input working set and fill legitimate caches before sampling.
+Estimate retained bytes per completed cycle across equal post-warmup windows.
+Use the remaining memory headroom and required uptime to derive a tolerable
+growth rate. Extend or repeat the run if measurement noise hides growth at
+that rate. Confirm suspected growth with an owner or allocation trace. Report
+the smallest slope the run could distinguish when the evidence is ambiguous.

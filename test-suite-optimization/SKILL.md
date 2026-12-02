@@ -33,3 +33,12 @@ tests alone and together, including the supported parallel mode.
 Report a retain, consolidate, or remove decision per candidate group with
 surviving test IDs and evidence. Compare repeated wall times and runner cost
 under the same conditions. Flag losses of coverage or diagnostic precision.
+
+## Challenge the removal decision
+
+Map each distinct assertion, fixture state, and execution boundary to a
+surviving case. Choose a discriminating fault for each plausible difference,
+such as a lost ordering guarantee or a missing rollback. Run the reduced suite
+with all proposed deletions applied together so two candidates cannot silently
+serve as each other's replacement. Retain the smallest set that still exposes
+every checked regression. Preserve uncertain cases and report the uncertainty.

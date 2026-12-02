@@ -22,3 +22,11 @@ Verify recovery follows the queue's delivery contract, preserves ordering
 where required, and avoids duplicate effects. Count successful retries once.
 Select the fastest sustainable setting within delay and resource budgets.
 Record the first saturated dependency and the tested operating range.
+
+## Check interacting settings
+
+Use the staged sweep to narrow the range. Cross lower and higher concurrency
+with smaller and larger batches around the finalists. Include combinations
+outside the initial neighborhood if the best batch changes with concurrency.
+Confirm the winner on a fresh burst followed by sustained arrivals. Reject a
+setting if pending job age keeps growing during the sustained phase.

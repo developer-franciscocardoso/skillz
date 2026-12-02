@@ -16,3 +16,11 @@ one change at a time. Exercise dynamic imports, TLS, migrations, and startup
 where relevant from the final artifact in a clean environment. Keep licenses
 and required diagnostics. Report the smallest passing artifact and any build
 time or cold-start tradeoff.
+
+## Compare release variants
+
+Use one source revision, target architecture, and release smoke suite. Keep
+the current artifact as a candidate. Build individual variants for the largest
+contributors first. Test a combined finalist because layer reuse and compression
+can change the ranking. Compare actual registry transfer for fresh installs and
+updates from the previous release. Select by the delivery pattern users face.

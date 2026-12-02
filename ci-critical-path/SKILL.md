@@ -17,3 +17,11 @@ Keep untrusted changes from writing caches consumed by privileged jobs.
 Compare collected test IDs and required gates before and after. On an isolated
 branch, confirm a known failing test still blocks success. Select by elapsed
 time and runner cost over repeated runs.
+
+## Distinguish a faster build from a quieter runner
+
+Interleave baseline and candidate runs on the same runner class and revision
+of the application. Pair cold with cold and warm with warm. Inspect paired
+time differences alongside queue delay and runner minutes. Decide the smallest
+worthwhile gain before sampling. If plausible timing variation spans both a
+worthwhile gain and a regression, report the comparison as inconclusive.
